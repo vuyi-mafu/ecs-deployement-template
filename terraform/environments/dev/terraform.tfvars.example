@@ -1,0 +1,77 @@
+# Example Terraform Variables
+# Copy this file to terraform.tfvars and customize for your environment
+
+# Project Configuration
+project_name = "myapp"
+environment  = "dev"
+aws_region   = "us-east-1"
+
+# VPC Configuration
+vpc_cidr              = "10.0.0.0/16"
+public_subnet_cidrs   = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs  = ["10.0.11.0/24", "10.0.12.0/24"]
+database_subnet_cidrs = ["10.0.21.0/24", "10.0.22.0/24"]
+enable_nat_gateway    = true
+enable_vpc_endpoints  = false
+
+# ECR Configuration
+ecr_repository_name      = "myapp"
+ecr_image_tag_mutability = "MUTABLE"
+ecr_scan_on_push         = true
+ecr_image_count_limit    = 10
+
+# GitHub OIDC Role ARN (optional - set after creating the role)
+# github_oidc_role_arn = "arn:aws:iam::123456789012:role/GitHubActionsDeployRole"
+
+# ALB Configuration
+alb_enable_deletion_protection = false
+health_check_path              = "/"
+
+# ECS Configuration
+container_name = "app"
+# container_image = ""  # Leave empty to use ECR image
+container_port = 80
+
+task_cpu    = 256
+task_memory = 512
+
+desired_count = 1
+
+# Environment variables for the container
+environment_variables = [
+  {
+    name  = "ENVIRONMENT"
+    value = "development"
+  },
+  {
+    name  = "LOG_LEVEL"
+    value = "info"
+  }
+]
+
+health_check_command      = "curl -f http://localhost/ || exit 1"
+log_retention_days        = 7
+enable_container_insights = false
+
+# Auto Scaling Configuration
+enable_autoscaling  = false
+min_capacity        = 1
+max_capacity        = 4
+cpu_target_value    = 70
+memory_target_value = 80
+
+# RDS Configuration
+rds_engine_version        = "15.4"
+rds_instance_class        = "db.t3.micro"
+rds_allocated_storage     = 20
+rds_max_allocated_storage = 100
+rds_storage_type          = "gp3"
+
+db_name     = "appdb"
+db_username = "dbadmin"
+
+rds_multi_az                = false
+rds_backup_retention_period = 7
+rds_skip_final_snapshot     = true  # Set to false for production
+rds_deletion_protection     = false # Set to true for production
+rds_monitoring_interval     = 0     # Set to 60 for enhanced monitoring
